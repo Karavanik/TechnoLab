@@ -27,6 +27,12 @@
   <main>
     <h2 class="panel-title">Panel serwisowy</h2>
 
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <p class="flash {{ category }}">{{ message }}</p>
+      {% endfor %}
+    {% endwith %}
+
     <section class="card panel">
       <div class="panel-row panel-head">
         <span>ID</span>
@@ -37,22 +43,25 @@
         <span>Akcja</span>
       </div>
 
+      {% for z in zgloszenia %}
       <div class="panel-row">
-        <span>#1</span>
-        <span class="client">Tim<br>Tim@example.com</span>
-        <span>Laptop</span>
-        <span>Nie włącza się</span>
-        <span>Diagnostyka</span>
-        <form class="action">
+        <span>#{{ z['id'] }}</span>
+        <span class="client">{{ z['imie'] }}<br>{{ z['email'] }}</span>
+        <span>{{ z['urzadzenie'] }}<br>{{ z['model'] }}</span>
+        <span>{{ z['opis'] }}</span>
+        <span>{{ z['status'] }}</span>
+        <form class="action" action="{{ url_for('zmien_status', zgloszenie_id=z['id']) }}" method="post">
           <select name="status">
-            <option>Przyjęte</option>
-            <option selected>Diagnostyka</option>
-            <option>W naprawie</option>
-            <option>Gotowe</option>
+            {% for st in statuses %}
+            <option {{ 'selected' if st == z['status'] }}>{{ st }}</option>
+            {% endfor %}
           </select>
           <button type="submit">OK</button>
         </form>
       </div>
+      {% else %}
+      <p class="empty-info">Brak zgłoszeń.</p>
+      {% endfor %}
     </section>
   </main>
 

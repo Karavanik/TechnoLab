@@ -103,18 +103,83 @@ def klient():
     return render_template("klient.html")
 
 
-@app.route("/zgloszenie")
+DEVICE_TYPES = {
+    "laptop": "Laptop",
+    "pc": "Komputer stacjonarny",
+    "other": "Inne",
+}
+
+
+@app.route("/zgloszenie", methods=["GET", "POST"])
 def zgloszenie():
     if "user_id" not in session:
         return redirect(url_for("login"))
+
+    if request.method == "POST":
+        device = request.form.get("device", "")
+        model = request.form.get("model", "").strip()
+        opis = request.form.get("description", "").strip()
+
+        errors = []
+        if device not in DEVICE_TYPES:
+            errors.append("Wybierz rodzaj urządzenia.")
+        if not model:
+            errors.append("Podaj markę i model.")
+        if not opis:
+            errors.append("Opisz usterkę.")
+
+        if errors:
+            for e in errors:
+                flash(e, "error")
+            return render_template(
+                "zgloszenie.html", device=device, model=model, description=opis
+            ), 400
+
+        database = db.get_db()
+        database.execute(
+            "INSERT INTO zgloszenia (user_id, urzadzenie, model, opis) VALUES (?, ?, ?, ?)",
+            (session["user_id"], DEVICE_TYPES[device], model, opis),
+        )
+        database.commit()
+        flash("Zgłoszenie zostało przyjęte.", "success")
+        return redirect(url_for("klient"))
     return render_template("zgloszenie.html")
+
+
+STATUSES = ["Przyjęte", "Diagnostyka", "W naprawie", "Gotowe"]
 
 
 @app.route("/serwis")
 def serwis():
     if session.get("role") != "serwis":
         return redirect(url_for("login"))
-    return render_template("serwis.html")
+    zgloszenia = db.get_db().execute(
+        """
+        SELECT z.id, z.urzadzenie, z.model, z.opis, z.status,
+               u.imie, u.email
+        FROM zgloszenia z
+        JOIN users u ON u.id = z.user_id
+        ORDER BY z.id DESC
+        """
+    ).fetchall()
+    return render_template("serwis.html", zgloszenia=zgloszenia, statuses=STATUSES)
+
+
+@app.route("/serwis/<int:zgloszenie_id>/status", methods=["POST"])
+def zmien_status(zgloszenie_id):
+    if session.get("role") != "serwis":
+        return redirect(url_for("login"))
+    status = request.form.get("status", "")
+    if status not in STATUSES:
+        flash("Nieprawidłowy status.", "error")
+        return redirect(url_for("serwis"))
+    database = db.get_db()
+    database.execute(
+        "UPDATE zgloszenia SET status = ? WHERE id = ?", (status, zgloszenie_id)
+    )
+    database.commit()
+    flash(f"Status zgłoszenia #{zgloszenie_id} zmieniono na: {status}.", "success")
+    return redirect(url_for("serwis"))
 
 
 if __name__ == "__main__":
