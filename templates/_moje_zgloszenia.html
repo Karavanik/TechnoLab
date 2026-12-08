@@ -1,0 +1,23 @@
+<section class="card portal-card">
+  <h2 class="portal-subtitle">Twoje zgłoszenia</h2>
+  {% if zgloszenia %}
+    <div class="moje-row moje-head">
+      <span>ID</span>
+      <span>Urządzenie</span>
+      <span>Opis problemu</span>
+      <span>Status</span>
+      <span>Data</span>
+    </div>
+    {% for z in zgloszenia %}
+    <div class="moje-row">
+      <span>#{{ z['id'] }}</span>
+      <span>{{ z['urzadzenie'] }}<br>{{ z['model'] }}</span>
+      <span>{{ z['opis'] }}</span>
+      <span class="status">{{ z['status'] }}</span>
+      <span>{{ z['created_at'][:16] }}</span>
+    </div>
+    {% endfor %}
+  {% else %}
+    <p class="empty-info">Nie masz jeszcze żadnych urządzeń oddanych do naprawy.</p>
+  {% endif %}
+</section>

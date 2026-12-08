@@ -324,3 +324,30 @@ nav a.serwis-link {
 .back-link:hover {
   text-decoration: underline;
 }
+
+.moje-row {
+  display: grid;
+  grid-template-columns: 0.5fr 1.4fr 1.8fr 1.1fr 1.2fr;
+  column-gap: 16px;
+  align-items: center;
+  background-color: #ededed;
+  border-radius: 22px;
+  padding: 14px 24px;
+  margin-bottom: 14px;
+  font-size: 20px;
+  box-shadow: 0 3px 4px rgba(0, 0, 0, 0.15);
+}
+
+.moje-row:last-child {
+  margin-bottom: 0;
+}
+
+.moje-row.moje-head {
+  background-color: #dce8fb;
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.moje-row .status {
+  font-weight: 500;
+}

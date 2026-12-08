@@ -96,11 +96,24 @@ def register():
     return render_template("rejestracja.html")
 
 
+def moje_zgloszenia():
+    """Zgłoszenia zalogowanego klienta (najnowsze na górze)."""
+    return db.get_db().execute(
+        """
+        SELECT id, urzadzenie, model, opis, status, created_at
+        FROM zgloszenia
+        WHERE user_id = ?
+        ORDER BY id DESC
+        """,
+        (session["user_id"],),
+    ).fetchall()
+
+
 @app.route("/klient")
 def klient():
     if "user_id" not in session:
         return redirect(url_for("login"))
-    return render_template("klient.html")
+    return render_template("klient.html", zgloszenia=moje_zgloszenia())
 
 
 DEVICE_TYPES = {
@@ -132,7 +145,11 @@ def zgloszenie():
             for e in errors:
                 flash(e, "error")
             return render_template(
-                "zgloszenie.html", device=device, model=model, description=opis
+                "zgloszenie.html",
+                device=device,
+                model=model,
+                description=opis,
+                zgloszenia=moje_zgloszenia(),
             ), 400
 
         database = db.get_db()
@@ -143,7 +160,7 @@ def zgloszenie():
         database.commit()
         flash("Zgłoszenie zostało przyjęte.", "success")
         return redirect(url_for("klient"))
-    return render_template("zgloszenie.html")
+    return render_template("zgloszenie.html", zgloszenia=moje_zgloszenia())
 
 
 STATUSES = ["Przyjęte", "Diagnostyka", "W naprawie", "Gotowe"]
