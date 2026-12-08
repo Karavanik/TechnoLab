@@ -20,19 +20,25 @@
     <h1 class="portal-title">Portal klienta – Cześć {{ session.get('imie') }}</h1>
 
     <section class="card portal-card">
-      <form class="repair-form" action="#" method="post">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+          <p class="flash {{ category }}">{{ message }}</p>
+        {% endfor %}
+      {% endwith %}
+
+      <form class="repair-form" action="{{ url_for('zgloszenie') }}" method="post">
         <label for="device">Prześlij nowe zgłoszenie naprawy</label>
         <select id="device" name="device">
-          <option value="laptop">Laptop</option>
-          <option value="pc">Komputer stacjonarny</option>
-          <option value="other">Inne</option>
+          <option value="laptop" {{ 'selected' if device == 'laptop' }}>Laptop</option>
+          <option value="pc" {{ 'selected' if device == 'pc' }}>Komputer stacjonarny</option>
+          <option value="other" {{ 'selected' if device == 'other' }}>Inne</option>
         </select>
 
         <label for="model">Marka i model</label>
-        <input type="text" id="model" name="model">
+        <input type="text" id="model" name="model" value="{{ model or '' }}" required>
 
         <label for="description">Opis usterki</label>
-        <input type="text" id="description" name="description">
+        <input type="text" id="description" name="description" value="{{ description or '' }}" required>
 
         <button type="submit" class="btn btn-full">Złóż wniosek</button>
       </form>
