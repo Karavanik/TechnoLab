@@ -10,6 +10,7 @@ CREATE TABLE IF NOT EXISTS zgloszenia (
     id         INTEGER PRIMARY KEY AUTOINCREMENT,
     user_id    INTEGER NOT NULL REFERENCES users(id),
     urzadzenie TEXT NOT NULL,
+    model      TEXT NOT NULL,
     opis       TEXT NOT NULL,
     status     TEXT NOT NULL DEFAULT 'Przyjęte',
     created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP

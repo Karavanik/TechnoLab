@@ -24,10 +24,6 @@ def init_db():
     db = get_db()
     with current_app.open_resource("schema.sql") as f:
         db.executescript(f.read().decode("utf-8"))
-    # migracja: dodanie kolumny model do istniejącej bazy
-    columns = [r["name"] for r in db.execute("PRAGMA table_info(zgloszenia)")]
-    if "model" not in columns:
-        db.execute("ALTER TABLE zgloszenia ADD COLUMN model TEXT NOT NULL DEFAULT ''")
     # konto serwisowe (tymczasowe dane — zmień hasło)
     db.execute(
         "INSERT OR IGNORE INTO users (imie, email, password_hash, role) VALUES (?, ?, ?, 'serwis')",

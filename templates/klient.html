@@ -10,7 +10,7 @@
 
   <header>
     <div class="logo">TeconoLab | Serwis Komputerów</div>
-    <a href="{{ url_for('logout') }}" class="logout">Wyloguj</a>
+    <a href="{{ url_for('main.logout') }}" class="logout">Wyloguj</a>
   </header>
 
   <main>
@@ -22,7 +22,7 @@
 
     <section class="card hero">
       <h1>Szybka naprawa komputerów i laptopów</h1>
-      <a href="{{ url_for('zgloszenie') }}" class="btn">Wyślij sprzęt do naprawy</a>
+      <a href="{{ url_for('main.zgloszenie') }}" class="btn">Wyślij sprzęt do naprawy</a>
     </section>
 
     {% include '_moje_zgloszenia.html' %}

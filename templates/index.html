@@ -12,22 +12,22 @@
     <div class="logo">TeconoLab | Serwis Komputerów</div>
     <nav>
       {% if session.get('role') == 'serwis' %}
-      <a href="{{ url_for('serwis') }}" class="serwis-link">Serwis</a>
+      <a href="{{ url_for('main.serwis') }}" class="serwis-link">Serwis</a>
       {% endif %}
-      <a href="{{ url_for('index') }}" class="active">Główna</a>
+      <a href="{{ url_for('main.index') }}" class="active">Główna</a>
       {% if session.get('user_id') %}
-      <a href="{{ url_for('logout') }}">Wyjście</a>
+      <a href="{{ url_for('main.logout') }}">Wyjście</a>
       {% else %}
-      <a href="{{ url_for('login') }}">Logowanie</a>
+      <a href="{{ url_for('main.login') }}">Logowanie</a>
       {% endif %}
-      <a href="{{ url_for('register') }}">Rejestracja</a>
+      <a href="{{ url_for('main.register') }}">Rejestracja</a>
     </nav>
   </header>
 
   <main>
     <section class="card hero">
       <h1>Szybka naprawa komputerów i laptopów</h1>
-      <a href="{{ url_for('zgloszenie') }}" class="btn">Wyślij sprzęt do naprawy</a>
+      <a href="{{ url_for('main.zgloszenie') }}" class="btn">Wyślij sprzęt do naprawy</a>
     </section>
 
     <section class="card pricing">

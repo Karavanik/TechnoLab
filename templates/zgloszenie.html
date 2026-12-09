@@ -11,8 +11,8 @@
   <header>
     <div class="logo">TeconoLab | Serwis Komputerów</div>
     <nav>
-      <a href="{{ url_for('klient') }}">Główna</a>
-      <a href="{{ url_for('logout') }}" class="logout">Wyloguj</a>
+      <a href="{{ url_for('main.klient') }}">Główna</a>
+      <a href="{{ url_for('main.logout') }}" class="logout">Wyloguj</a>
     </nav>
   </header>
 
@@ -26,7 +26,7 @@
         {% endfor %}
       {% endwith %}
 
-      <form class="repair-form" action="{{ url_for('zgloszenie') }}" method="post">
+      <form class="repair-form" action="{{ url_for('main.zgloszenie') }}" method="post">
         <label for="device">Prześlij nowe zgłoszenie naprawy</label>
         <select id="device" name="device">
           <option value="laptop" {{ 'selected' if device == 'laptop' }}>Laptop</option>
