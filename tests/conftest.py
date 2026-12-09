@@ -54,3 +54,18 @@ def login_serwis(client):
     """Loguje konto serwisowe; zwraca klienta HTTP."""
     login(client, SERWIS_EMAIL, SERWIS_HASLO)
     return client
+
+def nowy_klient(app, email="inny@example.com", imie="Anna"):
+    """Osobny, zalogowany klient HTTP (do testów z kilkoma użytkownikami)."""
+    c = app.test_client()
+    register(c, imie=imie, email=email)
+    login(c, email, KLIENT_HASLO)
+    return c
+
+
+def zglos(client, device="laptop", model="Dell XPS", description="Nie włącza się", **kwargs):
+    return client.post(
+        "/zgloszenie",
+        data={"device": device, "model": model, "description": description},
+        **kwargs,
+    )
