@@ -12,15 +12,15 @@
     <div class="logo">TeconoLab | Serwis Komputerów</div>
     <nav>
       {% if session.get('role') == 'serwis' %}
-      <a href="{{ url_for('serwis') }}" class="serwis-link">Serwis</a>
+      <a href="{{ url_for('main.serwis') }}" class="serwis-link">Serwis</a>
       {% endif %}
-      <a href="{{ url_for('index') }}" class="active">Główna</a>
+      <a href="{{ url_for('main.index') }}" class="active">Główna</a>
       {% if session.get('user_id') %}
-      <a href="{{ url_for('logout') }}">Wyjście</a>
+      <a href="{{ url_for('main.logout') }}">Wyjście</a>
       {% else %}
-      <a href="{{ url_for('login') }}">Logowanie</a>
+      <a href="{{ url_for('main.login') }}">Logowanie</a>
       {% endif %}
-      <a href="{{ url_for('register') }}">Rejestracja</a>
+      <a href="{{ url_for('main.register') }}">Rejestracja</a>
     </nav>
   </header>
 
@@ -50,7 +50,7 @@
         <span>{{ z['urzadzenie'] }}<br>{{ z['model'] }}</span>
         <span>{{ z['opis'] }}</span>
         <span>{{ z['status'] }}</span>
-        <form class="action" action="{{ url_for('zmien_status', zgloszenie_id=z['id']) }}" method="post">
+        <form class="action" action="{{ url_for('main.zmien_status', zgloszenie_id=z['id']) }}" method="post">
           <select name="status">
             {% for st in statuses %}
             <option {{ 'selected' if st == z['status'] }}>{{ st }}</option>

@@ -9,7 +9,7 @@
 <body class="register">
 
   <div class="register-card">
-    <a href="{{ url_for('index') }}" class="back-link" onclick="if (history.length > 1) { history.back(); return false; }">&larr; Wróć</a>
+    <a href="{{ url_for('main.index') }}" class="back-link" onclick="if (history.length > 1) { history.back(); return false; }">&larr; Wróć</a>
     <h1>Rejestracja</h1>
 
     {% with messages = get_flashed_messages(with_categories=true) %}
@@ -18,7 +18,7 @@
       {% endfor %}
     {% endwith %}
 
-    <form action="{{ url_for('register') }}" method="post">
+    <form action="{{ url_for('main.register') }}" method="post">
       <label for="imie">Imie:</label>
       <input type="text" id="imie" name="imie" value="{{ imie or '' }}" required>
 
